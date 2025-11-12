@@ -511,40 +511,6 @@ Contributions are welcome! Please follow these steps:
 4. Push to the branch (`git push origin feature/new-feature`)
 5. Create a Pull Request with detailed description
 
-### Coding Standards
-- **Python**: Follow PEP 8 style guide
-- **JavaScript/React**: Follow Airbnb style guide
-- **Comments**: Document complex logic and algorithms
-- **Testing**: Add tests for new features
-
-## 📄 License
-
-This project is developed for educational and research purposes as part of the **Intelligent Systems 2 (IS-2)** course. Please cite appropriately if used in academic work.
-
-**Academic Use**: Free to use and modify for educational purposes with proper attribution.
-
-## 👥 Authors & Contributors
-
-- **Project Team**: Intelligent Systems 2 (IS-2) Course
-- **Semester**: 5
-- **Institution**: [Your Institution Name]
-- **Year**: 2024-2025
-
-## 📞 Contact & Support
-
-For questions, bug reports, or collaboration opportunities:
-- Open an issue on the repository
-- Contact through your institution's course portal
-- Email: [Your contact email if applicable]
-
-## 🙏 Acknowledgments
-
-Special thanks to:
-- Course instructors for guidance and project requirements
-- Open-source communities for excellent libraries (scikit-fuzzy, TensorFlow, React, etc.)
-- Research papers on traffic management and reinforcement learning
-- Material-UI team for comprehensive UI components
-
 ---
 
 **🎉 Thank you for exploring the Smart Traffic Management System!**
