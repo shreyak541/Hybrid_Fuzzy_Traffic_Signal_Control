@@ -491,28 +491,44 @@ runs/
 # Simulation state files
 simulation_state.json
 traffic_data.json
+simulation_results.json
 
 # Performance logs
 performance_*.log
+training_*.log
 
 # User configuration
 user_config.json
 local_settings.json
+secrets.json
 
-# Development notes
+# Development notes and documentation drafts
 notes.txt
 TODO.txt
 NOTES.md
 UI_CALCULATIONS.md
 COMMANDS.md
+DEVELOPMENT.md
+*.draft.md
 
 # Test files (if recreated)
 test_*.py
 !test_fuzzy_controller.py  # Keep this - required for Fuzzy Logic Tester web interface
 main.py
+scratch.py
+playground.py
 
-# Results folder
+# Results and output folders
 results/
+output/
+exports/
+screenshots/
+
+# AI model artifacts
+trained_models/
+*.weights.h5
+dqn_model.h5
+experience_replay.pkl
 
 # Keep important files that might otherwise be ignored
 !package.json
@@ -523,3 +539,127 @@ results/
 !public/**
 !web-app/frontend/public/**
 !web-app/frontend/src/assets/**
+!README.md
+!requirements.txt
+!run_simulation.py
+!test_fuzzy_controller.py
+
+# ===========================
+# IDE and System Specific
+# ===========================
+
+# Python virtual environment (Windows specific)
+Scripts/
+Include/
+Lib/
+tcl/
+pyvenv.cfg
+
+# VS Code workspace settings (keep some, ignore others)
+.vscode/settings.json
+.vscode/launch.json
+.vscode/*.code-workspace
+
+# Windows shortcuts
+*.lnk
+*.url
+
+# MacOS system files
+.DS_Store
+.AppleDouble
+
+# Linux system files
+.directory
+*~
+
+# ===========================
+# Database and Cache
+# ===========================
+
+# SQLite databases (if added in future)
+*.db
+*.sqlite
+*.sqlite3
+
+# Redis dumps
+dump.rdb
+
+# MongoDB
+*.mongorc.js
+
+# Cache files
+*.cache
+.cache/
+__pycache__/
+.pytest_cache/
+
+# ===========================
+# Security and Credentials
+# ===========================
+
+# Environment variables with secrets
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+.env.development
+
+# API keys and tokens
+api_keys.json
+credentials.json
+secrets/
+keys/
+
+# SSL certificates
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# ===========================
+# Temporary and Backup Files
+# ===========================
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+temporary/
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+*~
+~*
+
+# Archive files (to avoid accidental commits)
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# ===========================
+# Media Files (Optional - Uncomment if needed)
+# ===========================
+
+# Large media files that shouldn't be in git
+# *.mp4
+# *.avi
+# *.mov
+# *.wmv
+# *.flv
+# *.mp3
+# *.wav
+
+# Keep demo videos/images if needed for README
+!demo.*
+!screenshot.*
+!docs/images/**

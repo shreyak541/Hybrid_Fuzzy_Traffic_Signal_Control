@@ -13,6 +13,12 @@
 
 A cutting-edge **Smart Traffic Management System** that combines **Fuzzy Logic** with **Deep Reinforcement Learning (DQN)** to optimize traffic signal control at 4-way intersections. The system intelligently adapts to real-time traffic conditions, prioritizes emergency vehicles, and significantly reduces wait times while minimizing environmental impact.
 
+This project features a **full-stack implementation** with:
+- **Python backend** for AI/ML processing and traffic simulation
+- **React + Material-UI frontend** for professional web interface
+- **Node.js/Express API** with real-time WebSocket communication
+- **3D visualization** using Three.js for interactive traffic monitoring
+
 ### 🎯 Key Achievements
 - **35% reduction** in average wait time compared to fixed-time controllers
 - **37% improvement** in vehicle throughput per minute
@@ -22,6 +28,7 @@ A cutting-edge **Smart Traffic Management System** that combines **Fuzzy Logic**
 - **Realistic traffic simulation** with proper collision detection and queueing
 - **Connected training loop** for continuous AI improvement
 - **Fixed efficiency metrics** (15-78% realistic range, no unrealistic 100%+)
+- **Professional web interface** with live 3D visualization and analytics
 
 ## 🚦 Problem Statement
 
@@ -86,17 +93,22 @@ Traditional rule-based systems lack adaptability, leading to long waiting times,
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd IS-2
+   cd "Smart Traffic Management System with Hybrid Fuzzy-AI Control"
    ```
 
 2. **Setup Python Environment**
    ```bash
+   # Create virtual environment
    python -m venv venv
-   # Windows:
-   venv\Scripts\activate
+   
+   # Windows PowerShell:
+   .\venv\Scripts\Activate.ps1
+   # Windows CMD:
+   # venv\Scripts\activate.bat
    # Linux/Mac:
    # source venv/bin/activate
    
+   # Install Python dependencies
    pip install -r requirements.txt
    ```
 
@@ -111,6 +123,12 @@ Traditional rule-based systems lack adaptability, leading to long waiting times,
    npm install
    cd ../..
    ```
+
+### Troubleshooting Installation
+- If you get permission errors on Windows PowerShell, run: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
+- Ensure Python 3.8+ is installed: `python --version`
+- Ensure Node.js 16+ is installed: `node --version`
+- If npm install fails, try: `npm cache clean --force` then retry
 
 ### Running the System
 
@@ -127,16 +145,22 @@ npm start
 # Access at: http://localhost:3000
 ```
 
-#### Command-Line Simulation
+#### 🖥️ Command-Line Simulation
 Run traffic simulation with specific parameters:
 ```bash
+# Windows PowerShell:
 python run_simulation.py <controller_type> <parameters_json>
 
 # Example with hybrid-ai controller:
-python run_simulation.py hybrid-ai "{\"lanes_per_direction\":2,\"arrival_rate\":5.0,\"duration\":60}"
+python run_simulation.py hybrid-ai '{\"lanes_per_direction\":2,\"arrival_rate\":5.0,\"duration\":60}'
+
+# Test fuzzy controller directly:
+python test_fuzzy_controller.py 25 60 1
 
 # Controller types: fixed-time, fuzzy, hybrid-ai
 ```
+
+**Note:** On Windows PowerShell, use single quotes for JSON parameters to avoid escaping issues.
 
 ## 📊 Performance Results
 
@@ -281,19 +305,28 @@ IS-2/
 
 ### Backend AI & Simulation
 - **Python 3.8+**: Core programming language
-- **scikit-fuzzy**: Fuzzy logic implementation
-- **TensorFlow/Keras**: Deep neural networks
-- **NumPy/Pandas**: Data processing and analysis
-- **Matplotlib/Seaborn**: Static plotting
+- **scikit-fuzzy 0.4.2**: Fuzzy logic implementation
+- **TensorFlow 2.13+**: Deep Q-Network implementation
+- **NumPy**: Numerical computations
+- **Matplotlib**: Visualization and plotting
 
 ### Web Application Stack
-- **React 18.2**: Modern frontend framework
+- **React 18.2**: Modern frontend framework with hooks
 - **Material-UI (MUI 5.14)**: Professional component library
-- **Three.js**: 3D traffic visualization
-- **Recharts**: Interactive data visualization
-- **Framer Motion**: Smooth animations
-- **Node.js/Express 4.18**: Backend API server
-- **Socket.IO**: Real-time WebSocket communication
+- **Three.js (React Three Fiber)**: 3D traffic visualization
+- **Recharts**: Interactive data visualization charts
+- **Framer Motion**: Smooth animations and transitions
+- **Node.js 16+**: JavaScript runtime
+- **Express 4.18**: Backend API server framework
+- **Socket.IO**: Real-time bidirectional WebSocket communication
+- **Child Process**: Python-Node.js integration
+- **CORS**: Cross-origin resource sharing
+
+### Development Tools
+- **VS Code**: Primary development environment
+- **Git**: Version control
+- **npm/yarn**: Package management
+- **Nodemon**: Development server auto-restart
 
 ## 📋 Usage Examples
 
@@ -439,21 +472,78 @@ This approach makes the system **completely self-contained** and eliminates the 
 - **Real-time Metrics** streaming to console
 - **Controller Comparison** support (fixed-time, fuzzy, hybrid-ai)
 
+## 🐛 Known Issues & Limitations
+
+- AI training requires extended simulation time (100+ seconds) for optimal performance
+- WebSocket connections may timeout on very slow networks
+- 3D visualization performance depends on browser GPU capabilities
+- Large traffic densities (>50 vehicles/lane) may impact simulation speed
+- Emergency vehicle spawning is random and may not appear in short simulations
+
+## 🧪 Testing
+
+### Running Tests
+```bash
+# Test fuzzy controller
+python test_fuzzy_controller.py 30 75 1
+
+# Run simulation with specific scenario
+python run_simulation.py fuzzy '{"duration":120,"arrival_rate":3.5}'
+
+# Test web API endpoints
+cd web-app/backend
+npm test  # (if tests are configured)
+```
+
+### Test Scenarios
+- **Light Traffic**: arrival_rate=2.0, duration=60
+- **Normal Traffic**: arrival_rate=3.5, duration=90
+- **Heavy Traffic**: arrival_rate=5.0, duration=120
+- **Emergency Response**: priority=2 with high density
+
 ## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/new-feature`)
-3. Commit changes (`git commit -am 'Add new feature'`)
+3. Commit changes with clear messages (`git commit -am 'Add new feature: description'`)
 4. Push to the branch (`git push origin feature/new-feature`)
-5. Create a Pull Request
+5. Create a Pull Request with detailed description
+
+### Coding Standards
+- **Python**: Follow PEP 8 style guide
+- **JavaScript/React**: Follow Airbnb style guide
+- **Comments**: Document complex logic and algorithms
+- **Testing**: Add tests for new features
 
 ## 📄 License
 
-This project is developed for educational and research purposes. Please cite appropriately if used in academic work.
+This project is developed for educational and research purposes as part of the **Intelligent Systems 2 (IS-2)** course. Please cite appropriately if used in academic work.
 
-## 📞 Contact
+**Academic Use**: Free to use and modify for educational purposes with proper attribution.
 
-For questions or collaboration opportunities, please reach out through the repository issues page.
+## 👥 Authors & Contributors
+
+- **Project Team**: Intelligent Systems 2 (IS-2) Course
+- **Semester**: 5
+- **Institution**: [Your Institution Name]
+- **Year**: 2024-2025
+
+## 📞 Contact & Support
+
+For questions, bug reports, or collaboration opportunities:
+- Open an issue on the repository
+- Contact through your institution's course portal
+- Email: [Your contact email if applicable]
+
+## 🙏 Acknowledgments
+
+Special thanks to:
+- Course instructors for guidance and project requirements
+- Open-source communities for excellent libraries (scikit-fuzzy, TensorFlow, React, etc.)
+- Research papers on traffic management and reinforcement learning
+- Material-UI team for comprehensive UI components
 
 ---
 
